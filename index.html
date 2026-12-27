@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%23b5f04f'/%3E%3Cstop offset='50%25' stop-color='%235cc43a'/%3E%3Cstop offset='100%25' stop-color='%23155c54'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E"
+    />
+    <title>Meadow Valley — Procedural Anime Toon 3D Map</title>
+    <meta
+      name="description"
+      content="An expansive, low-end-optimized procedural anime-toon 3D meadow valley featuring caustic river rapids, waterfall bluff, windmill ridge, cypress torii shrine, and sky arena ruins."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="Interactive 3D anime meadow valley map"></canvas>
+
+    <header class="hud-top">
+      <div class="brand-pill">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <h1>Meadow Valley</h1>
+          <p class="brand-sub">procedural toon map</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="Camera mode">
+        <button id="mode-zones" type="button" class="mode-btn is-active" aria-pressed="true">
+          Zones
+        </button>
+        <button id="mode-free" type="button" class="mode-btn" aria-pressed="false">
+          Free Orbit
+        </button>
+      </nav>
+
+      <div class="hud-actions">
+        <button
+          id="toggle-tweaks"
+          type="button"
+          class="pill-btn"
+          aria-expanded="false"
+          aria-controls="tweaks-drawer"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <circle cx="9" cy="6" r="2.2" fill="currentColor" stroke="none" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="11" cy="18" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Tune</span>
+        </button>
+      </div>
+    </header>
+
+    <footer class="hud-bottom">
+      <div id="zones-dock" class="dock-pill trail-dock" role="navigation" aria-label="Map zones">
+        <button id="zone-prev" type="button" class="dock-arrow" aria-label="Previous zone">←</button>
+        <div id="zone-steps" class="trail-steps"></div>
+        <button id="zone-next" type="button" class="dock-arrow" aria-label="Next zone">→</button>
+      </div>
+      <p id="hint-line" class="hint-line">
+        Scroll or press ← → to glide between all 5 map zones · Drag to peek around
+      </p>
+    </footer>
+
+    <aside id="tweaks-drawer" class="tweaks-drawer" aria-label="Environment shader and quality controls" hidden>
+      <div class="drawer-head">
+        <h2>Environment</h2>
+        <button id="close-tweaks" type="button" class="icon-close" aria-label="Close panel">×</button>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Performance Quality</span>
+        <div class="palette-row" id="quality-buttons" style="grid-template-columns: 1fr 1fr 1fr;">
+          <button type="button" class="chip-btn" data-quality="lite">Lite</button>
+          <button type="button" class="chip-btn is-active" data-quality="balanced">Balanced</button>
+          <button type="button" class="chip-btn" data-quality="crisp">Crisp</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Mood Palette</span>
+        <div class="palette-row" id="palette-buttons">
+          <button type="button" class="chip-btn is-active" data-palette="ghibli">Ghibli Noon</button>
+          <button type="button" class="chip-btn" data-palette="golden">Golden Hour</button>
+          <button type="button" class="chip-btn" data-palette="pastel">Spring Pastel</button>
+          <button type="button" class="chip-btn" data-palette="breeze">Twilight Mist</button>
+        </div>
+      </div>
+
+      <label class="slider-row">
+        <span class="slider-meta"><span>Wind Breeze</span><output id="out-wind">0.62</output></span>
+        <input id="ctrl-wind" type="range" min="0" max="1.6" step="0.02" value="0.62" />
+      </label>
+
+      <label class="slider-row">
+        <span class="slider-meta"><span>Softness / Smoothness</span><output id="out-smooth">0.78</output></span>
+        <input id="ctrl-smooth" type="range" min="0.15" max="1.0" step="0.01" value="0.78" />
+      </label>
+
+      <label class="slider-row">
+        <span class="slider-meta"><span>Teal Shadow Depth</span><output id="out-shadow">0.85</output></span>
+        <input id="ctrl-shadow" type="range" min="0.2" max="1.2" step="0.02" value="0.85" />
+      </label>
+
+      <label class="slider-row">
+        <span class="slider-meta"><span>Sun Angle</span><output id="out-sun">34°</output></span>
+        <input id="ctrl-sun" type="range" min="12" max="76" step="1" value="34" />
+      </label>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
